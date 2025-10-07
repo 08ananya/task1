@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TripNest - Explore The World</title>
+  <style>
+    :root{
+      --primary:#1e90ff;
+      --nav-height:72px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      padding-top: var(--nav-height); /* ensure content not hidden under fixed nav */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAV */
+    nav{
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 0 40px;
+      z-index:1000;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    nav h1 { color: var(--primary); font-size:22px; font-weight:700; }
+    nav ul { list-style:none; display:flex; gap:28px; align-items:center; }
+    nav ul li a {
+      text-decoration:none; color:#333; font-weight:600; transition: color .2s ease;
+      padding:6px 0;
+    }
+    nav ul li a:hover { color: var(--primary); }
+
+    /* HERO */
+    .hero {
+      min-height: calc(100vh - var(--nav-height));
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')
+        center/cover no-repeat;
+      display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+      color:white; padding: 40px 20px;
+    }
+    .hero h2 { font-size:48px; margin-bottom:18px; line-height:1.05; max-width:1000px; }
+    .hero p { font-size:18px; margin-bottom:22px; max-width:800px; color: #f0f7ff; }
+    .search-box input {
+      padding:12px 20px; border-radius:30px; border:none; width:320px; outline:none;
+    }
+
+    /* SECTION BASE */
+    section { padding:80px 30px; }
+    .section-title { font-size:32px; text-align:center; color:var(--primary); margin-bottom:36px; }
+
+    /* SERVICES */
+    .service-cards {
+      display:flex;
+      gap:28px;
+      justify-content:center;
+      flex-wrap:wrap;
+      align-items:stretch; /* make children stretch to equal height */
+    }
+    .service-card {
+      width:320px;
+      background: #fff;
+      border-radius:12px;
+      box-shadow: 0 6px 18px rgba(17,17,17,0.06);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 10px 24px rgba(17,17,17,0.12); }
+
+    .service-card img {
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      display:block;
+    }
+    .service-card-content {
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      flex:1; /* lets cards equalize height */
+    }
+    .service-card h3 { color:var(--primary); font-size:20px; margin-bottom:6px; }
+    .service-card p { color:#555; font-size:14px; line-height:1.5; flex:1; }
+
+    /* ABOUT (two-column with read more) */
+    .about-wrap {
+      max-width:1200px; margin:0 auto;
+      background:#f0f8ff;
+      border-radius:12px;
+      padding:36px;
+      box-shadow: 0 6px 18px rgba(17,17,17,0.04);
+      display:flex;
+      gap:30px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:space-between;
+    }
+    .about-left { flex:1; min-width:320px; }
+    .about-left h2 { color:var(--primary); font-size:30px; margin-bottom:12px; }
+    .about-left p { color:#555; line-height:1.7; margin-bottom:12px; font-size:15.5px; }
+    .read-more-btn {
+      display:inline-block; margin-top:6px; padding:9px 18px; border-radius:999px;
+      background:var(--primary); color:#fff; border:none; cursor:pointer; font-weight:600;
+    }
+    .about-right { flex:1; min-width:320px; display:flex; justify-content:center; align-items:center; }
+    .about-right img {
+      width:100%; max-width:520px; border-radius:12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      object-fit:cover;
+    }
+
+    /* CONTACT & FOOTER */
+    .contact { text-align:center; background:#fff; }
+    .contact h2 { color:var(--primary); margin-bottom:10px; }
+    .contact p { color:#555; margin:6px 0; }
+
+    footer {
+      background:var(--primary); color:#fff; text-align:center; padding:16px 12px;
+      margin-top:18px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      nav { padding:0 18px; }
+      .hero h2 { font-size:36px; }
+      .service-card { width:92%; max-width:520px; }
+      .about-wrap { padding:22px; }
+    }
+    @media (max-width:560px){
+      .hero h2 { font-size:28px; }
+      .search-box input { width:220px; }
+      .service-cards { gap:18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <h1>TripNest</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h2>Explore The World with TripNest</h2>
+    <p>Your journey begins here — find your perfect destination!</p>
+    <div class="search-box">
+      <input type="text" placeholder="Search for destinations..." aria-label="Search destinations" />
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-title">Our Services</div>
+
+    <div class="service-cards" aria-live="polite">
+      <!-- Card 1 -->
+      <article class="service-card">
+        <img src="https://cdn.wallpapersafari.com/74/69/C9QEUs.jpg" alt="Fast Booking">
+        <div class="service-card-content">
+          <h3>Fast Booking</h3>
+          <p>Book flights, hotels and experiences quickly with our optimized checkout — confirmations in seconds and 24/7 support for peace of mind.</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" alt="Expert Guides">
+        <div class="service-card-content">
+          <h3>Expert Local Guides</h3>
+          <p>Handpicked local guides who know the best hidden spots, culture tips and safe routes — tailored tours to match your interests.</p>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="service-card">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80" alt="Affordable Packages">
+        <div class="service-card-content">
+          <h3>Affordable Packages</h3>
+          <p>Curated packages for solo travelers, families and groups — get great value without compromising on comfort or experience.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-wrap">
+      <div class="about-left">
+        <h2>About TripNest</h2>
+
+        <p id="shortText">
+          TripNest is your all-in-one travel companion, simplifying trip planning with fast bookings, trusted local guides, and curated itineraries...
+        </p>
+
+        <p id="fullText" style="display:none;">
+          TripNest is your all-in-one travel companion, simplifying trip planning with fast bookings, trusted local guides, and curated itineraries.
+          We help you discover authentic experiences — from off-the-beaten-path adventures to luxury getaways. Our platform provides in-depth destination
+          guides, price comparisons, real traveler reviews, and personalized recommendations based on your preferences. We partner with
+          local operators for responsible tourism, provide secure payment options, and offer 24/7 customer care to make every journey smooth and memorable.
+          Join TripNest and turn your travel plans into unforgettable stories.
+        </p>
+
+        <button class="read-more-btn" id="readMoreBtn">Read More</button>
+      </div>
+
+      <div class="about-right">
+        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" alt="Aesthetic travel image">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@tripnest.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>Location: Mangalore, India</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 TripNest | Designed by Ananya Shetty</p>
+  </footer>
+
+  <!-- SCRIPTS: scroll navbar + read more -->
+  <script>
+    // scroll effect for nav
+    window.addEventListener('scroll', function(){
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.style.background = '#1e90ff';
+        nav.style.boxShadow = '0 6px 18px rgba(0,0,0,0.18)';
+      } else {
+        nav.style.background = 'rgba(255,255,255,0.95)';
+        nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+      }
+      // optional: change nav link colors when scrolled
+      const links = document.querySelectorAll('nav ul li a');
+      links.forEach(a => {
+        if (window.scrollY > 50) a.style.color = '#fff';
+        else a.style.color = '#333';
+      });
+      // keep brand color contrast
+      const brand = document.querySelector('nav h1');
+      brand.style.color = window.scrollY > 50 ? '#fff' : '#1e90ff';
+    });
+
+    // Read More toggle
+    (function(){
+      const btn = document.getElementById('readMoreBtn');
+      const shortT = document.getElementById('shortText');
+      const fullT = document.getElementById('fullText');
+      let expanded = false;
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        expanded = !expanded;
+        if (expanded) {
+          shortT.style.display = 'none';
+          fullT.style.display = 'block';
+          btn.textContent = 'Read Less';
+        } else {
+          shortT.style.display = 'block';
+          fullT.style.display = 'none';
+          btn.textContent = 'Read More';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
